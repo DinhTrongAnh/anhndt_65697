@@ -155,26 +155,39 @@ public class SinhVienService {
     }
 
 
-    public void sua(Sinhvien svMoi){
-        if(svMoi==null){
+
+    public void sua(Sinhvien svMoi) {
+        if (svMoi == null) {
             throw new IllegalArgumentException("Sinh viên không được null");
         }
-        if(svMoi.getMaSV()==null || svMoi.getMaSV().trim().isEmpty()){
+
+        if (svMoi.getMaSV() == null || svMoi.getMaSV().trim().isEmpty()) {
             throw new IllegalArgumentException("Mã SV không được trống");
         }
-        if(svMoi.getTen()==null || svMoi.getTen().trim().isEmpty()){
+
+        if (svMoi.getTen() == null || svMoi.getTen().trim().isEmpty()) {
             throw new IllegalArgumentException("Tên SV không được trống");
         }
-        if(svMoi.getchuyenNganh()==null || svMoi.getchuyenNganh().trim().isEmpty()){
+
+        if (svMoi.getchuyenNganh() == null || svMoi.getchuyenNganh().trim().isEmpty()) {
             throw new IllegalArgumentException("Chuyên ngành không được trống");
         }
 
-        if(svMoi.getKyHoc()<1 || svMoi.getKyHoc()>12){
+        if (svMoi.getTuoi() < 18 || svMoi.getTuoi() > 60) {
+            throw new IllegalArgumentException("Tuổi phải từ 18 - 60");
+        }
+
+        if (svMoi.getdiemTrungBinh() < 0 || svMoi.getdiemTrungBinh() > 10) {
+            throw new IllegalArgumentException("Điểm phải từ 0 - 10");
+        }
+
+        if (svMoi.getKyHoc() < 1 || svMoi.getKyHoc() > 12) {
             throw new IllegalArgumentException("Kỳ học phải từ 1 - 12");
         }
 
         Sinhvien svCu = timtheoma(svMoi.getMaSV());
-        if(svCu==null){
+
+        if (svCu == null) {
             throw new IllegalArgumentException("Không tìm thấy sinh viên cần sửa");
         }
 
@@ -184,6 +197,7 @@ public class SinhVienService {
         svCu.setchuyenNganh(svMoi.getchuyenNganh());
         svCu.setKyHoc(svMoi.getKyHoc());
     }
+
 
     public void xoa(String maSV){
         if(maSV == null || maSV.trim().isEmpty()){
